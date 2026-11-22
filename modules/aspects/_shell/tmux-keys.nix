@@ -21,8 +21,8 @@ let
     (key "g" "CMD|SHIFT" ''if-shell -F "#{pane_in_mode}" { send-keys -X cancel }'')
     (key "j" "CMD" sessions)
     (key "k" "CMD" "choose-tree -Zs")
-    # Bare C-l is vim-tmux-navigator's.
-    (key "l" "CMD" "send-keys C-l")
+    # Back to the previous session.
+    (key "l" "CMD" "switch-client -l")
     (key "o" "CMD" urls)
     (key "," "CMD" ''command-prompt -I "#W" { rename-window "%%" }'')
     (key ";" "CMD" "command-prompt")
