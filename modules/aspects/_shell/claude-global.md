@@ -1,5 +1,10 @@
 # Shell on this machine
 
+- Commands run in zsh, not bash, so expansion follows zsh rules:
+  - An unquoted `$var` is not split into words. Use `${=var}`, or an array.
+  - A glob that matches nothing is an error (`no matches found`), not passed through. Quote `*`, `?` and `[` in arguments such as URLs, `--include=*.nix` and `pkg[extra]`.
+  - A colon after `$var` can start a modifier: `$rev:flake.lock` loses `:fl`, and `$rev:scripts/a` is a `bad substitution`. Write `${rev}:path`.
+  - `log` is a zsh builtin. Call `/usr/bin/log` for the macOS one.
 - `ls`, `ll`, `la`, `lla` and `lt` are aliased to `eza`. Use `command ls` when the output format matters.
 - `stat`, `cat`, `ls`, `cp`, `date` and the other coreutils are uutils (the Rust rewrite) from `~/.nix-profile/bin`, ahead of the BSD ones in `PATH`. They take GNU-style flags. For BSD behaviour call the full path (`/usr/bin/stat`, `/bin/ls`).
 - `sed`, `grep`, `find` and `awk` are still the macOS BSD versions (so `sed -i ''`).
