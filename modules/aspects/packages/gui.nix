@@ -6,7 +6,6 @@
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
-        # Shares its Electron runtime with vscode.
         discord
         google-chrome
       ];

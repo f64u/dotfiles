@@ -40,8 +40,6 @@
         shellAliases = {
           q = "exit";
           n = "nvim";
-          idris2 = "rlwrap idris2";
-          sml = "rlwrap sml";
         };
       };
     };

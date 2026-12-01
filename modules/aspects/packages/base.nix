@@ -18,9 +18,6 @@
         hyperfine # benchmark commands
         xh # friendlier curl for HTTP APIs
 
-        # The `sml` / `idris2` aliases in zsh call this -- don't drop it.
-        rlwrap
-
         # Common libraries
         openssl
         readline

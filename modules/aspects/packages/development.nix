@@ -12,23 +12,12 @@
         nixfmt
         lua-language-server
         taplo # toml
-        texlab # latex
-        typst
-        tinymist # typst
-        millet # SML
 
-        # CLIs, toolchains and solvers
+        # CLIs and toolchains
         awscli2
-        elan # Lean
         gh
         lua5_1
         lua51Packages.luarocks
-        smlnj
-        z3 # SMT solver
-
-        # Not `texliveFull` (6.4 GiB). For a missing .sty, add that package:
-        #   (texliveMedium.withPackages (ps: [ ps.tikz-cd ps.mathpartir ]))
-        texliveMedium
 
         # Build tools
         autoconf

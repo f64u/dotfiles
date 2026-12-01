@@ -10,7 +10,6 @@
     {
       home.packages = map pin [
         # Development
-        "docker-desktop"
         "xquartz"
 
         # Communication / meetings
