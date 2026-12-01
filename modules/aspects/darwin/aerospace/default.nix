@@ -105,11 +105,11 @@
             outer.left = 10;
             outer.bottom = 10;
             # Leaves 10pt below sketchybar (40pt), which on the built-in display
-            # starts inside the ~35pt notch strip.
+            # starts inside the ~35pt notch strip. Matched by name, since any
+            # display can be main.
             outer.top = [
-              { monitor.main = 15; }
-              { monitor.secondary = 50; }
-              15
+              { monitor."built-in" = 15; }
+              50
             ];
             outer.right = 10;
           };
