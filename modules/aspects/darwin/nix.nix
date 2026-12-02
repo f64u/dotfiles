@@ -18,7 +18,8 @@
         '';
       };
 
-      # The package comes from nix-index-database, with the index baked in.
+      # Both use nix-index-database's prebuilt index.
       programs.nix-index.enable = true;
+      programs.nix-index-database.comma.enable = true;
     };
 }

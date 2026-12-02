@@ -5,7 +5,6 @@
     {
       home.packages = with pkgs; [
         # Core terminal tools.
-        comma
         curl
         dos2unix
         jq
