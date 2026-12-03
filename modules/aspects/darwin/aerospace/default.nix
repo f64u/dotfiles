@@ -231,18 +231,11 @@
             "/run/current-system/sw/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE"
           ];
 
-          # Monitor 1 = external, 2 = built-in. sketchybar follows this.
-          workspace-to-monitor-force-assignment = {
-            "1" = 2; # Built-in display (main)
-            "2" = 2;
-            "3" = 2;
-            "4" = 2;
-            "5" = 2;
-            "6" = 2;
-            "7" = 2;
-            "8" = 1; # External display
-            "9" = 1;
-          };
+          # 1-7 on the main display, 8-9 on the leftmost display that isn't
+          # built-in, by role rather than position. sketchybar follows this.
+          workspace-to-monitor-force-assignment = lib.genAttrs workspaces (
+            w: if lib.toInt w < 8 then "main" else "^(?!built-in)"
+          );
         };
       };
     };
