@@ -28,9 +28,9 @@ for cask in "${casks[@]}"; do
   url=$(nix eval --raw \
     ".#darwinConfigurations.${host}.pkgs.brewCasks.\"${cask}\".src.urls" \
     --apply 'builtins.head' 2>/dev/null) || {
-    echo "cannot resolve in brew-nix"
-    continue
-  }
+      echo "cannot resolve in brew-nix"
+      continue
+    }
 
   hash=$(nix store prefetch-file --json "$url" 2>/dev/null |
     python3 -c 'import json,sys; print(json.load(sys.stdin)["hash"])') ||
