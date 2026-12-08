@@ -7,6 +7,7 @@
 -- out along the bottom, round the corners and up the sides.
 local colors = require("colors")
 local settings = require("settings")
+local displays = require("helpers.displays")
 
 -- macOS reports the notch's edges (helpers/notch), but not its corner
 -- curve; 8pt matches the 14" MacBook Pro by eye.
@@ -310,8 +311,8 @@ local function shelf_open(names, skipped)
   if not g or #names == 0 then
     return
   end
-  sbar.exec("aerospace list-monitors --focused --format '%{monitor-appkit-nsscreen-screens-id}'", function(out)
-    if not g or tonumber(out) ~= g.display then
+  displays.focused(function(display)
+    if not g or display ~= g.display then
       if skipped then
         skipped()
       end
@@ -556,8 +557,9 @@ local function find_notch()
     end
     last = key
     token = token + 1
-    if d then
-      configure(tonumber(d), tonumber(o), tonumber(w), tonumber(l), tonumber(r), tonumber(h))
+    local display = d and displays.from_cg(tonumber(d))
+    if display then
+      configure(display, tonumber(o), tonumber(w), tonumber(l), tonumber(r), tonumber(h))
       reveal(0)
       hug:set({ background = { border_color = colors.transparent } })
       -- Always drawn, transparent when idle: showing an item mid-event

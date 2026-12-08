@@ -1,5 +1,6 @@
 local settings = require("settings")
 local island = require("items.island")
+local displays = require("helpers.displays")
 
 local front_app = sbar.add("item", "front_app", {
   display = "active",
@@ -75,8 +76,8 @@ end
 
 island.on_notch(function(display, left)
   notch, edge = display, left
-  sbar.exec("aerospace list-monitors --focused --format '%{monitor-appkit-nsscreen-screens-id}'", function(out)
-    active = tonumber(out)
+  displays.focused(function(display)
+    active = display
     fit()
   end)
 end)
@@ -101,13 +102,13 @@ front_app:subscribe({ "aerospace_workspace_change", "aerospace_focus_change" }, 
     end
     sbar.exec(
       "aerospace list-windows --focused --format '%{app-name}';"
-        .. " aerospace list-monitors --focused --format '%{monitor-appkit-nsscreen-screens-id}'",
+        .. " aerospace list-monitors --focused --format '%{monitor-id}'",
       function(out)
         local app, monitor = out:match("^(.-)\n?(%d+)%s*$")
         if not monitor then
           return
         end
-        name, active = app, tonumber(monitor)
+        name, active = app, displays.from_aerospace()[tonumber(monitor)]
         fit()
       end
     )

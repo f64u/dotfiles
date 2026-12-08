@@ -2,6 +2,7 @@ local colors = require("colors")
 local icons = require("icons")
 local settings = require("settings")
 local app_icons = require("helpers.app_icons")
+local displays = require("helpers.displays")
 
 -- Matches aerospace's workspaces 1-9.
 local count = 9
@@ -148,20 +149,18 @@ icon_observer:subscribe(
 )
 
 -- Put each space on whichever display aerospace has its workspace on; that
--- moves when a monitor comes or goes. NSScreen ids match sketchybar's.
+-- moves when a monitor comes or goes.
 local function assign_displays()
-  sbar.exec(
-    "aerospace list-workspaces --all --format '%{workspace}|%{monitor-appkit-nsscreen-screens-id}'",
-    function(output)
-      for workspace, display in string.gmatch(output, "(%d+)|(%d+)") do
-        local i = tonumber(workspace)
-        if spaces[i] then
-          spaces[i]:set({ display = display })
-          sbar.set("space.padding." .. i, { display = display })
-        end
+  sbar.exec("aerospace list-workspaces --all --format '%{workspace}|%{monitor-id}'", function(output)
+    local map = displays.from_aerospace()
+    for workspace, monitor in string.gmatch(output, "(%d+)|(%d+)") do
+      local i, display = tonumber(workspace), map[tonumber(monitor)]
+      if spaces[i] and display then
+        spaces[i]:set({ display = display })
+        sbar.set("space.padding." .. i, { display = display })
       end
     end
-  )
+  end)
 end
 
 -- Give aerospace a moment to move its workspaces first.
