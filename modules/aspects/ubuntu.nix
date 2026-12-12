@@ -20,6 +20,8 @@
 
         targets.genericLinux.enable = true;
 
+        home.packages = [ pkgs.gcc ];
+
         # Caches and build output on the instance store (see ./hosts/ec2.nix):
         # large, and fine to lose on a stop.
         xdg = {
