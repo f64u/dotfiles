@@ -5,7 +5,7 @@
   homeManager =
     { pkgs, ... }:
     {
-      home.file = lib.mkIf pkgs.stdenv.isDarwin {
+      home.file = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
         ".claude/CLAUDE.md".source = ./agents.md;
         ".gemini/GEMINI.md".source = ./agents.md;
       };
