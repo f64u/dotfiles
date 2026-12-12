@@ -20,6 +20,14 @@
 
         targets.genericLinux.enable = true;
 
+        # Caches and build output on the instance store (see ./hosts/ec2.nix):
+        # large, and fine to lose on a stop.
+        xdg = {
+          enable = true;
+          cacheHome = "/scratch/cache";
+        };
+        home.sessionVariables.CARGO_TARGET_DIR = "/scratch/cargo-target";
+
         nix = {
           package = pkgs.nix;
           settings.experimental-features = [
