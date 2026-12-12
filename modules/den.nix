@@ -13,6 +13,9 @@ let
       work.email = "fady@preludelabs.ai";
     };
   };
+  # The work Mac's Secure Enclave key; the server signs with it over a
+  # forwarded agent.
+  workKey = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGW1n/fXOvjWAXdwKT1lK3okyn899pxvt2DbotKZgpMLfgm3r1xoKrC6kp/IdzR/TYDuLRPxuGxX59mwDHuHnQM=";
 in
 {
   imports = [ inputs.den.flakeModule ];
@@ -33,8 +36,19 @@ in
       identity = "work";
       # This Mac's Secure Enclave keys (see darwin-secretive), each registered
       # on its GitHub account.
-      identities.work.key = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGW1n/fXOvjWAXdwKT1lK3okyn899pxvt2DbotKZgpMLfgm3r1xoKrC6kp/IdzR/TYDuLRPxuGxX59mwDHuHnQM=";
+      identities.work.key = workKey;
       identities.personal.key = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBKyYazef67Lv0mbXNAt9v/rd7dHDVQ8Z8t0fSvcIFyE4Y83DMnoZuWJaDFcncwJ6W+llARRUTnFYm5QG8qnfaTc=";
+    }
+  ];
+
+  # The EC2 server (Ubuntu, Nix installed by hand). Its address is in
+  # ~/.ssh/config.local, not here.
+  den.homes.x86_64-linux."ubuntu@ec2" = { };
+  den.users.ubuntu = lib.mkMerge [
+    fadyadal
+    {
+      identity = "work";
+      identities.work.key = workKey;
     }
   ];
 }
