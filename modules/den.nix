@@ -42,7 +42,9 @@ in
   ];
 
   # The EC2 server (Ubuntu, Nix installed by hand). Its address is in
-  # ~/.ssh/config.local, not here.
+  # ~/.ssh/config.local, not here. Root config through system-manager;
+  # the user's through a standalone home.
+  den.hosts.x86_64-linux.ec2.class = "systemManager";
   den.homes.x86_64-linux."ubuntu@ec2" = { };
   den.users.ubuntu = lib.mkMerge [
     fadyadal

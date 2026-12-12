@@ -90,8 +90,14 @@
       };
 
     includes = [
-      # networking.hostName from den.hosts.<...>.hostName
-      den.batteries.hostname
+      # networking.hostName from den.hosts.<...>.hostName. system-manager
+      # leaves the hostname to the OS.
+      (
+        { host, ... }:
+        lib.optionalAttrs (host.class or null != "systemManager") {
+          includes = [ den.batteries.hostname ];
+        }
+      )
       # users.users.<name> + home.username / home.homeDirectory
       den.batteries.define-user
     ];

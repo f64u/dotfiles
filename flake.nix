@@ -44,6 +44,13 @@
       flake = false;
     };
 
+    # Root-level config on non-NixOS Linux (the ec2 host). den looks up
+    # `inputs.system-manager.lib.makeSystemConfig`.
+    system-manager = {
+      url = "github:numtide/system-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Prebuilt nix-index database; running `nix-index` locally is slow and
     # breaks on nixpkgs renames.
     nix-index-database = {
