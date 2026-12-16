@@ -67,7 +67,7 @@ in
   sf-pro = mkSfFont {
     pname = "sf-pro";
     url = "https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg";
-    hash = "sha256-sn/mYi8fqWpwfHPcpmZtQ5w1sxLVsdR+DimA5hjrSyg=";
+    hash = "sha256-W5FliCV8KIw7PISpE96NUmipbppqCYofjZFgQodGBcY=";
   };
 
   sf-mono = mkSfFont {
