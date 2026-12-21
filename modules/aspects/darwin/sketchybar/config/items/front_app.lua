@@ -1,4 +1,3 @@
-local settings = require("settings")
 local island = require("items.island")
 local displays = require("helpers.displays")
 
@@ -7,7 +6,7 @@ local front_app = sbar.add("item", "front_app", {
   icon = { drawing = false },
   label = {
     font = {
-      style = settings.font.style_map["Black"],
+      style = "Black",
       size = 12.0,
     },
   },

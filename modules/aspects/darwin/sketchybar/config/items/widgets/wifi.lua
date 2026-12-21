@@ -2,11 +2,10 @@ local icons = require("icons")
 local colors = require("colors")
 local settings = require("settings")
 local popups = require("helpers.popups")
+local shell = require("helpers.shell")
 
 -- network_load fires "network_update" for en0 every 2 seconds.
-sbar.exec(
-  "killall network_load >/dev/null 2>&1; $CONFIG_DIR/helpers/event_providers/network_load/bin/network_load en0 network_update 2.0"
-)
+sbar.exec("killall network_load >/dev/null 2>&1; $CONFIG_DIR/helpers/bin/network_load en0 network_update 2.0")
 
 local popup_width = 250
 
@@ -17,7 +16,7 @@ local wifi_up = sbar.add("item", "widgets.wifi1", {
   icon = {
     padding_right = 0,
     font = {
-      style = settings.font.style_map["Bold"],
+      style = "Bold",
       size = 9.0,
     },
     string = icons.wifi.upload,
@@ -25,7 +24,7 @@ local wifi_up = sbar.add("item", "widgets.wifi1", {
   label = {
     font = {
       family = settings.font.numbers,
-      style = settings.font.style_map["Bold"],
+      style = "Bold",
       size = 9.0,
     },
     color = colors.red,
@@ -40,7 +39,7 @@ local wifi_down = sbar.add("item", "widgets.wifi2", {
   icon = {
     padding_right = 0,
     font = {
-      style = settings.font.style_map["Bold"],
+      style = "Bold",
       size = 9.0,
     },
     string = icons.wifi.download,
@@ -48,7 +47,7 @@ local wifi_down = sbar.add("item", "widgets.wifi2", {
   label = {
     font = {
       family = settings.font.numbers,
-      style = settings.font.style_map["Bold"],
+      style = "Bold",
       size = 9.0,
     },
     color = colors.blue,
@@ -70,31 +69,6 @@ local wifi_bracket = sbar.add("bracket", "widgets.wifi.bracket", {
 }, {
   background = { color = colors.bg1 },
   popup = { align = "center", height = 30 },
-})
-
-local ssid = sbar.add("item", {
-  position = "popup." .. wifi_bracket.name,
-  icon = {
-    font = {
-      style = settings.font.style_map["Bold"],
-    },
-    string = icons.wifi.router,
-  },
-  width = popup_width,
-  align = "center",
-  label = {
-    font = {
-      size = 15,
-      style = settings.font.style_map["Bold"],
-    },
-    max_chars = 18,
-    string = "????????????",
-  },
-  background = {
-    height = 2,
-    color = colors.grey,
-    y_offset = -15,
-  },
 })
 
 local hostname = sbar.add("item", {
@@ -206,9 +180,6 @@ local function toggle_details()
     sbar.exec("ipconfig getifaddr en0", function(result)
       ip:set({ label = result })
     end)
-    sbar.exec("ipconfig getsummary en0 | awk -F ' SSID : '  '/ SSID : / {print $2}'", function(result)
-      ssid:set({ label = result })
-    end)
     -- One `networksetup -getinfo` (it is slow, ~200ms) instead of two.
     sbar.exec("networksetup -getinfo Wi-Fi", function(info)
       mask:set({ label = info:match("Subnet mask: ([^\n]+)") or "" })
@@ -225,16 +196,13 @@ wifi:subscribe("mouse.clicked", toggle_details)
 
 local function copy_label_to_clipboard(env)
   local label = sbar.query(env.NAME).label.value
-  -- Quoted: an SSID is attacker-controllable text.
-  local quoted = "'" .. tostring(label):gsub("'", [['\'']]) .. "'"
-  sbar.exec("printf '%s' " .. quoted .. " | pbcopy")
+  sbar.exec("printf '%s' " .. shell.quote(label) .. " | pbcopy")
   sbar.set(env.NAME, { label = { string = icons.clipboard, align = "center" } })
   sbar.delay(1, function()
     sbar.set(env.NAME, { label = { string = label, align = "right" } })
   end)
 end
 
-ssid:subscribe("mouse.clicked", copy_label_to_clipboard)
 hostname:subscribe("mouse.clicked", copy_label_to_clipboard)
 ip:subscribe("mouse.clicked", copy_label_to_clipboard)
 mask:subscribe("mouse.clicked", copy_label_to_clipboard)

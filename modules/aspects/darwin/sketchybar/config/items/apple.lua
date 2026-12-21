@@ -1,4 +1,5 @@
 local colors = require("colors")
+local widgets = require("helpers.widgets")
 local icons = require("icons")
 
 -- Padding item required because of bracket
@@ -19,17 +20,10 @@ local apple = sbar.add("item", {
   },
   padding_left = 1,
   padding_right = 1,
-  click_script = "$CONFIG_DIR/helpers/menus/bin/menus -s 0",
+  click_script = "$CONFIG_DIR/helpers/bin/menus -s 0",
 })
 
--- Double border for apple using a single item bracket
-sbar.add("bracket", { apple.name }, {
-  background = {
-    color = colors.transparent,
-    height = 30,
-    border_color = colors.grey,
-  },
-})
+widgets.double_border(apple)
 
 -- Padding item required because of bracket
 sbar.add("item", { width = 7 })

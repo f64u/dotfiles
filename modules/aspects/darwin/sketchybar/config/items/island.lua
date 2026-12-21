@@ -549,7 +549,7 @@ end
 -- actual change resets the island.
 local last = nil
 local function find_notch()
-  sbar.exec("$CONFIG_DIR/helpers/notch/bin/notch", function(out)
+  sbar.exec("$CONFIG_DIR/helpers/bin/notch", function(out)
     local d, o, w, l, r, h = out:match("(%d+) (-?[%d.]+) ([%d.]+) ([%d.]+) ([%d.]+) ([%d.]+)")
     local key = d and table.concat({ d, o, w, l, r, h }, " ") or ""
     if key == last then

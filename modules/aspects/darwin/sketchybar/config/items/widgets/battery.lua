@@ -8,7 +8,7 @@ local battery = sbar.add("item", "widgets.battery", {
   position = "right",
   icon = {
     font = {
-      style = settings.font.style_map["Regular"],
+      style = "Regular",
       size = 19.0,
     },
   },

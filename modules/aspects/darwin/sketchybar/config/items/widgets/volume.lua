@@ -2,6 +2,7 @@ local colors = require("colors")
 local icons = require("icons")
 local settings = require("settings")
 local popups = require("helpers.popups")
+local shell = require("helpers.shell")
 local island = require("items.island")
 
 local popup_width = 250
@@ -25,7 +26,7 @@ local volume_icon = sbar.add("item", "widgets.volume2", {
     align = "left",
     color = colors.grey,
     font = {
-      style = settings.font.style_map["Regular"],
+      style = "Regular",
       size = 14.0,
     },
   },
@@ -33,7 +34,7 @@ local volume_icon = sbar.add("item", "widgets.volume2", {
     width = 25,
     align = "left",
     font = {
-      style = settings.font.style_map["Regular"],
+      style = "Regular",
       size = 14.0,
     },
   },
@@ -136,15 +137,13 @@ local function volume_toggle_details(env)
           if current == device then
             color = colors.white
           end
-          -- Quoted: the device name is arbitrary text.
-          local quoted = "'" .. device:gsub("'", [['\'']]) .. "'"
           sbar.add("item", "volume.device." .. counter, {
             position = "popup." .. volume_bracket.name,
             width = popup_width,
             align = "center",
             label = { string = device, color = color },
             click_script = "SwitchAudioSource -s "
-              .. quoted
+              .. shell.quote(device)
               .. " && sketchybar --set /volume.device\\.*/ label.color="
               .. colors.grey
               .. " --set $NAME label.color="
