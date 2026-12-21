@@ -4,8 +4,6 @@ if vim.g.vscode then
   return
 end
 
-local on_attach = require("custom.util.lspconfig").on_attach
-
 -- Each server must be on PATH from nix: add its package in
 -- modules/aspects/_editor/neovim/default.nix too.
 local servers = {
@@ -67,14 +65,7 @@ local servers = {
       Lua = {
         workspace = { checkThirdParty = false },
         telemetry = { enable = false },
-        format = {
-          enable = true,
-          defaultConfig = {
-            indent_style = "space",
-            indent_size = "2",
-            quote_style = "single",
-          },
-        },
+        format = { enable = false }, -- stylua, see plugins/conform.lua
       },
     },
   },
@@ -82,19 +73,43 @@ local servers = {
   millet = {},
 }
 
-local capabilities = require("blink.cmp").get_lsp_capabilities()
+vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
 
--- Merge the shared defaults under each entry.
 for server, opts in pairs(servers) do
-  vim.lsp.config(
-    server,
-    vim.tbl_deep_extend("force", {
-      capabilities = capabilities,
-      on_attach = on_attach,
-    }, opts)
-  )
+  vim.lsp.config(server, opts)
   vim.lsp.enable(server)
 end
+
+-- Every client, including those lean, coq and rustaceanvim start. Neovim sets
+-- most maps itself (`:h lsp-defaults`); a bare `gr` map would delay every
+-- `gr*` default.
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = vim.api.nvim_create_augroup("custom-lsp", { clear = true }),
+  callback = function(args)
+    local nmap = function(keys, func, desc)
+      vim.keymap.set("n", keys, func, { buffer = args.buf, desc = "LSP: " .. desc })
+    end
+
+    nmap("gd", vim.lsp.buf.definition, "[G]oto [D]efinition")
+    nmap("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
+
+    -- Pickers, a real gain over the built-in quickfix UI. Not `<leader>ds`:
+    -- it is a prefix of the debugger's step maps.
+    nmap("<leader>ss", function()
+      Snacks.picker.lsp_symbols()
+    end, "[S]earch document [S]ymbols")
+    nmap("<leader>ws", function()
+      Snacks.picker.lsp_workspace_symbols()
+    end, "[W]orkspace [S]ymbols")
+
+    -- Lesser used LSP functionality
+    nmap("<leader>wa", vim.lsp.buf.add_workspace_folder, "[W]orkspace [A]dd Folder")
+    nmap("<leader>wr", vim.lsp.buf.remove_workspace_folder, "[W]orkspace [R]emove Folder")
+    nmap("<leader>wl", function()
+      print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
+    end, "[W]orkspace [L]ist Folders")
+  end,
+})
 
 vim.lsp.inlay_hint.enable(true)
 

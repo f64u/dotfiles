@@ -48,6 +48,8 @@
         extraPackages = with pkgs; [
           basedpyright
           ruff
+          shfmt
+          stylua
           vscode-langservers-extracted # html, cssls, jsonls
           lldb # lldb-dap, for the nvim-dap C/C++/Rust adapter
 

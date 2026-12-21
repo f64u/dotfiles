@@ -12,8 +12,11 @@ return {
   end,
   opts = {
     formatters_by_ft = {
+      lua = { "stylua" },
       nix = { "nixfmt" },
       python = { "ruff_format" },
+      sh = { "shfmt" },
+      bash = { "shfmt" },
     },
     default_format_opts = { lsp_format = "fallback" },
     format_on_save = function()
