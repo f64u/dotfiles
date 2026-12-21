@@ -17,11 +17,6 @@
         hyperfine # benchmark commands
         xh # friendlier curl for HTTP APIs
 
-        # Common libraries
-        openssl
-        readline
-        ncurses
-
         python313
         uv # Projects, and `uvx ipython` for a REPL.
 

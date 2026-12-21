@@ -9,14 +9,7 @@
       # Must be `inputs.self`: nix-darwin has no top-level `rev`.
       system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
 
-      nix = {
-        package = pkgs.nixVersions.stable;
-
-        # Lets these machines build and run x86_64 closures under Rosetta.
-        extraOptions = ''
-          extra-platforms = x86_64-darwin aarch64-darwin
-        '';
-      };
+      nix.package = pkgs.nixVersions.stable;
 
       # Both use nix-index-database's prebuilt index.
       programs.nix-index.enable = true;

@@ -11,7 +11,7 @@
         smlnj
         millet # SML language server
         z3 # SMT solver
-        rlwrap # line editing for the REPLs below
+        rlwrap # line editing for the sml REPL below
 
         # Not `texliveFull` (6.4 GiB). For a missing .sty, add that package:
         #   (texliveMedium.withPackages (ps: [ ps.tikz-cd ps.mathpartir ]))
@@ -21,9 +21,6 @@
         tinymist # typst
       ];
 
-      programs.zsh.shellAliases = {
-        idris2 = "rlwrap idris2";
-        sml = "rlwrap sml";
-      };
+      programs.zsh.shellAliases.sml = "rlwrap sml";
     };
 }

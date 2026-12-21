@@ -19,22 +19,6 @@ local servers = {
     },
   },
   bashls = {},
-  -- pylsp = {
-  --   settings = {
-  --     pylsp = {
-  --       plugins = {
-  --         ruff = {
-  --           enabled = true,
-  --           extendSelect = { 'I' }
-  --         },
-  --         mypy = {
-  --           enabled = true
-  --         },
-  --       },
-  --       configurationSources = { 'mypy', 'ruff' }
-  --     }
-  --   }
-  -- },
   ruff = {},
   basedpyright = {
     settings = {
@@ -47,7 +31,7 @@ local servers = {
       },
     },
   },
-  -- rust_analyzer is managed by rust-tools.nvim.
+  -- rust_analyzer is managed by rustaceanvim.
   -- html/cssls/jsonls come from vscode-langservers-extracted.
   html = { filetypes = { "html", "twig", "hbs" } },
   cssls = {},
