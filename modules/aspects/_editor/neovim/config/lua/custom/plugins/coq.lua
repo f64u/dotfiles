@@ -1,16 +1,10 @@
 return {
+  "tomtomjhj/coq-lsp.nvim",
   ft = "coq",
-  "whonore/Coqtail",
-  dependencies = {
-    {
-      "tomtomjhj/coq-lsp.nvim",
-      opts = {
-        lsp = {
-          init_options = {
-            show_notices_as_diagnostics = true,
-          },
-          -- autostart = false,
-        },
+  opts = {
+    lsp = {
+      init_options = {
+        show_notices_as_diagnostics = true,
       },
     },
   },
